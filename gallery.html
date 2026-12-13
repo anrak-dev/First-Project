@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A gallery of colorful, original CSS artwork." />
+    <title>Gallery</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f8fafc;
+        --muted: #a6b1c8;
+        --cyan: #67e8f9;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        overflow-x: hidden;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 15% 20%, rgba(157, 124, 255, 0.24), transparent 28rem),
+          radial-gradient(circle at 85% 80%, rgba(103, 232, 249, 0.16), transparent 30rem),
+          #090b14;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        z-index: 0;
+        inset: 0;
+        opacity: 0.18;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+        background-size: 48px 48px;
+        pointer-events: none;
+      }
+
+      .orb {
+        position: fixed;
+        z-index: 0;
+        width: 18rem;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        filter: blur(30px);
+        opacity: 0.2;
+        pointer-events: none;
+      }
+
+      .orb-one {
+        top: -8rem;
+        right: 8%;
+        background: #f472b6;
+      }
+
+      .orb-two {
+        bottom: -10rem;
+        left: 8%;
+        background: var(--cyan);
+      }
+
+      .site-nav {
+        position: fixed;
+        z-index: 2;
+        top: 1.5rem;
+        left: 50%;
+        display: flex;
+        gap: 0.2rem;
+        padding: 0.4rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        background: rgba(9, 11, 20, 0.84);
+        backdrop-filter: blur(16px);
+        transform: translateX(-50%);
+      }
+
+      .site-nav a {
+        padding: 0.65rem 0.9rem;
+        border-radius: 999px;
+        color: var(--muted);
+        font-size: 0.86rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: color 180ms ease, background 180ms ease;
+      }
+
+      .site-nav a:hover,
+      .site-nav a:focus-visible,
+      .site-nav a[aria-current="page"] {
+        color: var(--ink);
+        background: rgba(157, 124, 255, 0.2);
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+        width: min(1120px, calc(100vw - 40px));
+        margin: 0 auto;
+        padding: 8rem 0 4rem;
+      }
+
+      .intro {
+        margin: 0 auto 2.5rem;
+        text-align: center;
+        animation: arrive 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      .eyebrow {
+        margin: 0 0 0.8rem;
+        color: var(--cyan);
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(3.2rem, 10vw, 5.5rem);
+        line-height: 0.98;
+        letter-spacing: -0.07em;
+        background: linear-gradient(135deg, #fff 20%, #c4b5fd 58%, #67e8f9 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 12px 28px rgba(157, 124, 255, 0.2));
+      }
+
+      .intro-copy {
+        max-width: 470px;
+        margin: 1rem auto 0;
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.7;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.2rem;
+      }
+
+      .gallery-item {
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.045);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+        animation: arrive 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      .gallery-item:nth-child(2) {
+        animation-delay: 80ms;
+      }
+
+      .gallery-item:nth-child(3) {
+        animation-delay: 160ms;
+      }
+
+      .gallery-item:nth-child(4) {
+        animation-delay: 100ms;
+      }
+
+      .gallery-item:nth-child(5) {
+        animation-delay: 180ms;
+      }
+
+      .gallery-item:nth-child(6) {
+        animation-delay: 260ms;
+      }
+
+      .artwork {
+        position: relative;
+        aspect-ratio: 1.45;
+        overflow: hidden;
+        isolation: isolate;
+        background: linear-gradient(155deg, #273c72, #a15e99 55%, #f6a56c);
+      }
+
+      .artwork::before,
+      .artwork::after {
+        content: "";
+        position: absolute;
+        right: -5%;
+        bottom: -1px;
+        left: -5%;
+        height: 55%;
+        background: rgba(13, 19, 42, 0.55);
+        clip-path: polygon(0 100%, 0 54%, 22% 12%, 42% 64%, 65% 20%, 100% 70%, 100% 100%);
+      }
+
+      .artwork::after {
+        height: 42%;
+        background: rgba(10, 14, 30, 0.72);
+        clip-path: polygon(0 100%, 0 57%, 30% 20%, 56% 72%, 78% 8%, 100% 50%, 100% 100%);
+      }
+
+      .sun {
+        position: absolute;
+        z-index: -1;
+        top: 17%;
+        right: 17%;
+        width: 18%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #fff3bd;
+        box-shadow: 0 0 36px rgba(255, 243, 189, 0.5);
+      }
+
+      .artwork-aurora {
+        background:
+          radial-gradient(ellipse at 70% 22%, rgba(135, 255, 197, 0.7), transparent 29%),
+          radial-gradient(ellipse at 30% 14%, rgba(120, 139, 255, 0.5), transparent 35%),
+          linear-gradient(155deg, #111b43, #214b6c 62%, #60477d);
+      }
+
+      .artwork-ocean {
+        background:
+          linear-gradient(180deg, transparent 55%, rgba(28, 89, 139, 0.75) 55%),
+          radial-gradient(ellipse at 65% 48%, rgba(255, 210, 154, 0.55), transparent 33%),
+          linear-gradient(160deg, #3c72a0, #e8968c 76%, #f4c18c);
+      }
+
+      .artwork-desert {
+        background:
+          radial-gradient(ellipse at 55% 100%, #f19b6b 0 23%, transparent 24%),
+          linear-gradient(155deg, #553c76, #d87883 52%, #ffbd7d);
+      }
+
+      .artwork-bloom {
+        background:
+          radial-gradient(circle at 26% 32%, #ffb3cf 0 5%, transparent 5.5%),
+          radial-gradient(circle at 26% 32%, #ffd56b 0 1.5%, transparent 2%),
+          radial-gradient(circle at 72% 20%, #b4a1ff 0 7%, transparent 7.5%),
+          radial-gradient(circle at 72% 20%, #ffe1a0 0 2%, transparent 2.5%),
+          radial-gradient(ellipse at 65% 100%, #4f427c, transparent 45%),
+          linear-gradient(145deg, #493e79, #d778aa 60%, #f3b78e);
+      }
+
+      .artwork-night {
+        background:
+          radial-gradient(circle at 25% 24%, #fff 0 1px, transparent 2px),
+          radial-gradient(circle at 45% 17%, #fff 0 1px, transparent 2px),
+          radial-gradient(circle at 78% 35%, #fff 0 1px, transparent 2px),
+          radial-gradient(circle at 18% 52%, #fff 0 1px, transparent 2px),
+          linear-gradient(155deg, #101b40, #4a4383 58%, #d477a4);
+      }
+
+      .artwork-shapes {
+        background:
+          radial-gradient(circle at 29% 42%, rgba(255, 255, 255, 0.45) 0 18%, transparent 18.5%),
+          radial-gradient(circle at 77% 71%, rgba(101, 232, 249, 0.7) 0 22%, transparent 22.5%),
+          linear-gradient(140deg, #524585, #b55f93 55%, #f1a37c);
+      }
+
+      .caption {
+        padding: 1rem 1.1rem 1.15rem;
+      }
+
+      .caption h2 {
+        margin: 0;
+        font-size: 1rem;
+        letter-spacing: 0.01em;
+      }
+
+      .caption p {
+        margin: 0.35rem 0 0;
+        color: var(--muted);
+        font-size: 0.88rem;
+        line-height: 1.5;
+      }
+
+      @keyframes arrive {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 760px) {
+        .gallery-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.9rem;
+        }
+      }
+
+      @media (max-width: 500px) {
+        .site-nav {
+          top: 1rem;
+          width: max-content;
+          max-width: calc(100vw - 20px);
+        }
+
+        .site-nav a {
+          padding: 0.6rem 0.7rem;
+          font-size: 0.8rem;
+        }
+
+        main {
+          width: calc(100vw - 28px);
+          padding-top: 6.5rem;
+        }
+
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="gallery.html" aria-current="page">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <main>
+      <header class="intro">
+        <p class="eyebrow">Little moments, in color</p>
+        <h1>Gallery</h1>
+        <p class="intro-copy">
+          A collection of dreamy scenes and bright ideas, made just for this
+          little corner of the web.
+        </p>
+      </header>
+
+      <section class="gallery-grid" aria-label="Artwork gallery">
+        <article class="gallery-item">
+          <div class="artwork artwork-aurora" role="img" aria-label="Green aurora over mountain silhouettes">
+            <span class="sun" aria-hidden="true"></span>
+          </div>
+          <div class="caption">
+            <h2>Quiet skies</h2>
+            <p>A little light in the stillness.</p>
+          </div>
+        </article>
+        <article class="gallery-item">
+          <div class="artwork artwork-ocean" role="img" aria-label="Warm sunset over a calm ocean">
+            <span class="sun" aria-hidden="true"></span>
+          </div>
+          <div class="caption">
+            <h2>Golden tide</h2>
+            <p>Where the day meets the sea.</p>
+          </div>
+        </article>
+        <article class="gallery-item">
+          <div class="artwork artwork-desert" role="img" aria-label="Soft pink sunset over desert dunes">
+            <span class="sun" aria-hidden="true"></span>
+          </div>
+          <div class="caption">
+            <h2>Last light</h2>
+            <p>Warm colors before nightfall.</p>
+          </div>
+        </article>
+        <article class="gallery-item">
+          <div class="artwork artwork-bloom" role="img" aria-label="Abstract pink and violet flowers">
+            <span class="sun" aria-hidden="true"></span>
+          </div>
+          <div class="caption">
+            <h2>Daydream bloom</h2>
+            <p>A few bright petals in the breeze.</p>
+          </div>
+        </article>
+        <article class="gallery-item">
+          <div class="artwork artwork-night" role="img" aria-label="Moonlit purple mountains beneath a starry sky">
+            <span class="sun" aria-hidden="true"></span>
+          </div>
+          <div class="caption">
+            <h2>Blue hour</h2>
+            <p>A quiet pause under the stars.</p>
+          </div>
+        </article>
+        <article class="gallery-item">
+          <div class="artwork artwork-shapes" role="img" aria-label="Playful glowing circles in a colorful abstract scene">
+            <span class="sun" aria-hidden="true"></span>
+          </div>
+          <div class="caption">
+            <h2>New shapes</h2>
+            <p>Simple forms, unexpected colors.</p>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
