@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A little about this new beginning." />
+    <title>About</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f8fafc;
+        --muted: #a6b1c8;
+        --violet: #9d7cff;
+        --cyan: #67e8f9;
+        --pink: #f472b6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        overflow-x: hidden;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 15% 20%, rgba(157, 124, 255, 0.24), transparent 28rem),
+          radial-gradient(circle at 85% 80%, rgba(103, 232, 249, 0.16), transparent 30rem),
+          #090b14;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        opacity: 0.18;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+        background-size: 48px 48px;
+        pointer-events: none;
+      }
+
+      .orb {
+        position: fixed;
+        width: 18rem;
+        aspect-ratio: 1;
+        border-radius: 999px;
+        filter: blur(30px);
+        opacity: 0.24;
+        pointer-events: none;
+      }
+
+      .orb-one {
+        top: -8rem;
+        right: 8%;
+        background: var(--pink);
+      }
+
+      .orb-two {
+        bottom: -10rem;
+        left: 8%;
+        background: var(--cyan);
+      }
+
+      .site-nav {
+        position: fixed;
+        z-index: 2;
+        top: 1.5rem;
+        left: 50%;
+        display: flex;
+        gap: 0.35rem;
+        padding: 0.4rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        background: rgba(9, 11, 20, 0.72);
+        backdrop-filter: blur(16px);
+        transform: translateX(-50%);
+      }
+
+      .site-nav a {
+        padding: 0.65rem 1rem;
+        border-radius: 999px;
+        color: var(--muted);
+        font-size: 0.88rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: color 180ms ease, background 180ms ease;
+      }
+
+      .site-nav a:hover,
+      .site-nav a:focus-visible,
+      .site-nav a[aria-current="page"] {
+        color: var(--ink);
+        background: rgba(157, 124, 255, 0.2);
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+        width: min(680px, calc(100vw - 40px));
+        padding: 7rem 0 2rem;
+        text-align: center;
+      }
+
+      .card {
+        position: relative;
+        padding: clamp(2.5rem, 8vw, 5rem) clamp(1.5rem, 7vw, 4.5rem);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 28px;
+        background: linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.09),
+          rgba(255, 255, 255, 0.025)
+        );
+        box-shadow:
+          0 30px 80px rgba(0, 0, 0, 0.45),
+          inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(18px);
+        animation: arrive 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      .eyebrow {
+        margin: 0 0 1.25rem;
+        color: var(--cyan);
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(3.2rem, 12vw, 6rem);
+        line-height: 0.95;
+        letter-spacing: -0.07em;
+        background: linear-gradient(135deg, #fff 20%, #c4b5fd 58%, #67e8f9 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 12px 28px rgba(157, 124, 255, 0.24));
+      }
+
+      .copy {
+        margin: 1.8rem auto 0;
+        max-width: 470px;
+        color: var(--muted);
+        font-size: clamp(1rem, 2.5vw, 1.15rem);
+        line-height: 1.8;
+      }
+
+      .page-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.8rem;
+        margin-top: 2rem;
+      }
+
+      .page-links a {
+        padding: 0.75rem 1.1rem;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 999px;
+        color: var(--ink);
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: border-color 180ms ease, background 180ms ease;
+      }
+
+      .page-links a:hover,
+      .page-links a:focus-visible {
+        border-color: rgba(103, 232, 249, 0.5);
+        background: rgba(103, 232, 249, 0.1);
+      }
+
+      @keyframes arrive {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <main>
+      <section class="card" aria-labelledby="about-title">
+        <p class="eyebrow">A little introduction</p>
+        <h1 id="about-title">About</h1>
+        <p class="copy">
+          Every great idea starts somewhere. This little corner of the web is a
+          fresh beginning, built with curiosity and room to grow.
+        </p>
+        <div class="page-links">
+          <a href="index.html">Back to home</a>
+          <a href="contact.html">Get in touch</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
